@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports & Analytics | EduTrack</title>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #263248;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+h1 {
+    color: #263b80;
+    font-size: 28px;
+}
+
+header p {
+    color: #788397;
+    margin-top: 7px;
+}
+
+.back-link {
+    background: #263b80;
+    color: white;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    background: #1b2c68;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    margin-bottom: 22px;
+}
+
+h2 {
+    color: #263b80;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2ed;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.summary-box {
+    padding: 20px;
+    border-radius: 10px;
+    background: #f5f7fc;
+    border: 1px solid #edf0f5;
+}
+
+.summary-box p {
+    color: #788397;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.summary-box h3 {
+    color: #263b80;
+    font-size: 27px;
+}
+
+.note {
+    color: #788397;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.chart-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.empty {
+    text-align: center;
+    padding: 22px;
+    color: #8993a5;
+}
+
+@media(max-width: 850px) {
+    body {
+        padding: 15px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .filters, .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <div>
+            <h1>Reports & Analytics</h1>
+            <p>Explore overall student attendance and academic performance</p>
+        </div>
+
+        <a href="index.html" class="back-link">Back to Dashboard</a>
+    </header>
+
+
+    <!-- REPORT FILTER -->
+    <div class="card">
+
+        <h2>Report Filters</h2>
+
+        <div class="filters">
+            <div>
+                <label for="yearFilter">Select Year</label>
+
+                <select id="yearFilter">
+                    <option value="All">All Years</option>
+                    <option value="Year 1">Year 1</option>
+                    <option value="Year 2">Year 2</option>
+                    <option value="Year 3">Year 3</option>
+                </select>
+            </div>
+        </div>
+
+        <p class="note">
+            Select a year to view student attendance and performance analysis.
+        </p>
+
+    </div>
+
+
+    <!-- OVERALL SUMMARY -->
+    <div class="card">
+
+        <h2>Overall Summary</h2>
+
+        <div class="summary-grid">
+
+            <div class="summary-box">
+                <p>Total Students</p>
+                <h3 id="totalStudents">0</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Attendance Percentage</p>
+                <h3 id="attendancePercentage">0%</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Present Records</p>
+                <h3 id="presentRecords">0</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Average Marks</p>
+                <h3 id="averageMarks">0%</h3>
+            </div>
+
+        </div>
+
+        <p id="message" class="empty" style="display:none;"></p>
+
+    </div>
+
+
+    <!-- GRAPHICAL REPORTS -->
+    <div class="chart-grid">
+
+        <!-- ATTENDANCE PIE CHART -->
+        <div class="chart-card">
+
+            <h2>Attendance Analysis</h2>
+
+            <div class="chart-container">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+
+            <p class="note">
+                Comparison of present and absent attendance records.
+            </p>
+
+        </div>
+
+
+        <!-- PERFORMANCE BAR CHART -->
+        <div class="chart-card">
+
+            <h2>Subject-wise Performance</h2>
+
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+
+            <p class="note">
+                Average marks obtained in each subject.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const API_URL = "http://127.0.0.1:5000/api";
+
+const yearFilter = document.getElementById("yearFilter");
+
+let allStudents = [];
+let allAttendance = [];
+let allPerformance = [];
+
+let attendanceChart = null;
+let performanceChart = null;
+
+
+// SUBJECT NAMES
+const subjectNames = [
+    "Data Science",
+    "CN",
+    "OOPS",
+    "DSA",
+    "OOPS Lab",
+    "CN Lab"
+];
+
+
+// FETCH DATA FROM BACKEND
+async function loadReports() {
+
+    const message = document.getElementById("message");
+
+    try {
+
+        message.style.display = "none";
+
+        const [studentResponse, attendanceResponse] =
+            await Promise.all([
+
+                fetch(`${API_URL}/students`),
+
+                fetch(`${API_URL}/attendance`)
+
+            ]);
+
+        if (!studentResponse.ok || !attendanceResponse.ok) {
+            throw new Error("Could not fetch data from backend.");
+        }
+
+        allStudents = await studentResponse.json();
+
+        allAttendance = await attendanceResponse.json();
+
+
+        // FETCH PERFORMANCE FOR ALL STUDENTS
+        allPerformance = await Promise.all(
+
+            allStudents.map(async student => {
+
+                try {
+
+                    const response = await fetch(
+                        `${API_URL}/performance?rollNo=${encodeURIComponent(student.rollNo)}`
+                    );
+
+                    if (!response.ok) {
+                        return null;
+                    }
+
+                    const record = await response.json();
+
+                    return record.marks && record.marks.length === 6
+                        ? {
+                            ...record,
+                            rollNo: student.rollNo
+                        }
+                        : null;
+
+                }
+
+                catch (error) {
+                    return null;
+                }
+
+            })
+
+        );
+
+        updateSummary();
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        message.textContent =
+            "Backend connection failed. Please start Flask server.";
+
+        message.style.display = "block";
+
+        clearSummary();
+        updateCharts(0, 0, []);
+
+    }
+
+}
+
+
+// FILTER STUDENTS ACCORDING TO YEAR
+function getFilteredStudents() {
+
+    const selectedYear = yearFilter.value;
+
+    return allStudents.filter(student => {
+
+        return selectedYear === "All" ||
+               student.year === selectedYear;
+
+    });
+
+}
+
+
+// UPDATE SUMMARY AND GRAPHS
+function updateSummary() {
+
+    const students = getFilteredStudents();
+
+    // FILTER ATTENDANCE ACCORDING TO SELECTED YEAR
+    const filteredAttendance = allAttendance.filter(record => {
+
+        const student = students.find(s =>
+            String(s.rollNo) === String(record.rollNo)
+        );
+
+        return student !== undefined;
+
+    });
+
+
+    // TOTAL STUDENTS
+    document.getElementById("totalStudents").textContent =
+        students.length;
+
+
+    // PRESENT AND ABSENT RECORDS
+    const present = filteredAttendance.filter(record =>
+        record.status === "Present"
+    ).length;
+
+    const absent = filteredAttendance.filter(record =>
+        record.status === "Absent"
+    ).length;
+
+    const totalAttendance = present + absent;
+
+
+    // ATTENDANCE PERCENTAGE
+    const attendancePercentage = totalAttendance
+        ? (present / totalAttendance) * 100
+        : 0;
+
+    document.getElementById("attendancePercentage").textContent =
+        attendancePercentage.toFixed(2) + "%";
+
+
+    // PRESENT RECORDS
+    document.getElementById("presentRecords").textContent =
+        present;
+
+
+    // AVERAGE MARKS AND SUBJECT-WISE AVERAGE
+    let totalMarks = 0;
+    let totalSubjects = 0;
+
+    let subjectTotals = [0, 0, 0, 0, 0, 0];
+    let subjectCounts = [0, 0, 0, 0, 0, 0];
+
+
+    students.forEach(student => {
+
+        const record = allPerformance.find(p =>
+
+            p &&
+            String(p.rollNo) === String(student.rollNo)
+
+        );
+
+        if (!record) return;
+
+        record.marks.forEach((mark, index) => {
+
+            const value = Number(mark);
+
+            if (!Number.isFinite(value)) return;
+
+            totalMarks += value;
+            totalSubjects++;
+
+            subjectTotals[index] += value;
+            subjectCounts[index]++;
+
+        });
+
+    });
+
+
+    const averageMarks = totalSubjects
+        ? totalMarks / totalSubjects
+        : 0;
+
+    document.getElementById("averageMarks").textContent =
+        averageMarks.toFixed(2) + "%";
+
+
+    // CALCULATE SUBJECT-WISE AVERAGE
+    const subjectAverages = subjectTotals.map((total, index) => {
+
+        return subjectCounts[index]
+            ? total / subjectCounts[index]
+            : 0;
+
+    });
+
+
+    // UPDATE BOTH CHARTS
+    updateCharts(present, absent, subjectAverages);
+
+
+    // NO STUDENTS MESSAGE
+    if (students.length === 0) {
+
+        document.getElementById("message").textContent =
+            "No students found for the selected year.";
+
+        document.getElementById("message").style.display = "block";
+
+    }
+
+    else {
+
+        document.getElementById("message").style.display = "none";
+
+    }
+
+}
+
+
+// CREATE AND UPDATE CHARTS
+function updateCharts(present, absent, subjectAverages) {
+
+    // DESTROY OLD CHARTS BEFORE CREATING NEW ONES
+    if (attendanceChart) {
+        attendanceChart.destroy();
+    }
+
+    if (performanceChart) {
+        performanceChart.destroy();
+    }
+
+
+    // ATTENDANCE PIE CHART
+    const attendanceContext =
+        document.getElementById("attendanceChart");
+
+    attendanceChart = new Chart(attendanceContext, {
+
+        type: "pie",
+
+        data: {
+            labels: ["Present", "Absent"],
+
+            datasets: [{
+                data: [present, absent],
+
+                backgroundColor: [
+                    "#22c55e",
+                    "#ef4444"
+                ],
+
+                borderWidth: 2,
+                borderColor: "#ffffff"
+            }]
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+                    position: "bottom"
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+
+                            return context.label + ": " +
+                                   context.raw + " records";
+
+                        }
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // SUBJECT-WISE BAR CHART
+    const performanceContext =
+        document.getElementById("performanceChart");
+
+    performanceChart = new Chart(performanceContext, {
+
+        type: "bar",
+
+        data: {
+
+            labels: subjectNames,
+
+            datasets: [{
+
+                label: "Average Marks",
+
+                data: subjectAverages,
+
+                backgroundColor: [
+                    "#6366f1",
+                    "#3b82f6",
+                    "#8b5cf6",
+                    "#06b6d4",
+                    "#14b8a6",
+                    "#f59e0b"
+                ],
+
+                borderRadius: 7,
+
+                barThickness: 30
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    max: 100,
+
+                    title: {
+                        display: true,
+                        text: "Average Marks"
+                    }
+
+                }
+
+            },
+
+            plugins: {
+
+                legend: {
+                    display: false
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// CLEAR SUMMARY
+function clearSummary() {
+
+    document.getElementById("totalStudents").textContent = "0";
+
+    document.getElementById("attendancePercentage").textContent = "0%";
+
+    document.getElementById("presentRecords").textContent = "0";
+
+    document.getElementById("averageMarks").textContent = "0%";
+
+}
+
+
+// YEAR FILTER EVENT
+yearFilter.addEventListener("change", updateSummary);
+
+
+// INITIAL PAGE LOAD
+loadReports();
+
+</script>
+
+</body>
+</html>

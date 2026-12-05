@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Analysis | EduTrack</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #263248;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+h1 {
+    color: #263b80;
+    font-size: 28px;
+}
+
+header p {
+    color: #788397;
+    margin-top: 7px;
+}
+
+.back-link {
+    background: #263b80;
+    color: white;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    margin-bottom: 22px;
+}
+
+h2 {
+    color: #263b80;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+select, input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2ed;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+}
+
+.student-select {
+    max-width: 500px;
+}
+
+.marks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.save-btn {
+    background: #263b80;
+    color: white;
+    margin-top: 20px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.summary-box {
+    background: #f5f7fc;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.summary-box p {
+    color: #788397;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.summary-box h3 {
+    color: #263b80;
+    font-size: 26px;
+}
+
+.message {
+    margin-top: 15px;
+    color: #16834b;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 22px;
+    color: #8993a5;
+}
+
+@media(max-width: 800px) {
+    body { padding: 15px; }
+    .marks-grid { grid-template-columns: repeat(2, 1fr); }
+    .summary { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 500px) {
+    .marks-grid, .summary { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Performance Analysis</h1>
+            <p>Enter marks and analyze student academic performance</p>
+        </div>
+
+        <a href="index.html" class="back-link">Back to Dashboard</a>
+    </header>
+
+    <!-- SELECT STUDENT -->
+    <div class="card">
+        <h2>Select Student</h2>
+
+        <div class="student-select">
+            <label for="studentSelect">Student Name</label>
+            <select id="studentSelect">
+                <option value="">Select Student</option>
+            </select>
+        </div>
+
+        <p id="studentMessage" class="empty">
+            Please add students first in Student Management.
+        </p>
+    </div>
+
+    <!-- ENTER SUBJECT-WISE MARKS -->
+    <div class="card">
+        <h2>Enter Subject-wise Marks</h2>
+
+        <div class="marks-grid" id="marksInputs">
+
+            <div>
+                <label for="mark0">Data Science (out of 100)</label>
+                <input type="number" id="mark0" min="0" max="100"
+                       placeholder="Enter marks">
+            </div>
+
+            <div>
+                <label for="mark1">CN (out of 100)</label>
+                <input type="number" id="mark1" min="0" max="100"
+                       placeholder="Enter marks">
+            </div>
+
+            <div>
+                <label for="mark2">OOPS (out of 100)</label>
+                <input type="number" id="mark2" min="0" max="100"
+                       placeholder="Enter marks">
+            </div>
+
+            <div>
+                <label for="mark3">DSA (out of 100)</label>
+                <input type="number" id="mark3" min="0" max="100"
+                       placeholder="Enter marks">
+            </div>
+
+            <div>
+                <label for="mark4">OOPS Lab (out of 100)</label>
+                <input type="number" id="mark4" min="0" max="100"
+                       placeholder="Enter marks">
+            </div>
+
+            <div>
+                <label for="mark5">CN Lab (out of 100)</label>
+                <input type="number" id="mark5" min="0" max="100"
+                       placeholder="Enter marks">
+            </div>
+
+        </div>
+
+        <button class="save-btn" id="saveMarksBtn" onclick="saveMarks()">
+            Save Marks
+        </button>
+
+        <p id="message" class="message"></p>
+    </div>
+
+    <!-- PERFORMANCE SUMMARY
+    <div class="card">
+        <h2>Performance Summary</h2>
+
+        <div class="summary">
+
+            <div class="summary-box">
+                <p>Total Marks</p>
+                <h3 id="totalMarks">0 / 600</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Percentage</p>
+                <h3 id="percentage">0%</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Grade</p>
+                <h3 id="grade">-</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Highest Subject</p>
+                <h3 id="highestSubject" style="font-size:18px">-</h3>
+            </div>
+
+        </div>
+    </div> -->
+
+</div>
+
+<script>
+
+const API_URL = "http://127.0.0.1:5000/api";
+
+const subjects = [
+    "Data Science",
+    "CN",
+    "OOPS",
+    "DSA",
+    "OOPS Lab",
+    "CN Lab"
+];
+
+const studentSelect = document.getElementById("studentSelect");
+
+let students = [];
+
+
+// LOAD STUDENTS FROM BACKEND
+async function loadStudents() {
+
+    try {
+
+        const response = await fetch(`${API_URL}/students`);
+
+        if (!response.ok) {
+            throw new Error("Could not load students");
+        }
+
+        students = await response.json();
+
+        studentSelect.innerHTML =
+            '<option value="">Select Student</option>';
+
+        students.forEach(student => {
+
+            const option = document.createElement("option");
+
+            option.value = student.rollNo;
+
+            option.textContent =
+                student.rollNo + " - " + student.name +
+                " (" + student.year + ")";
+
+            studentSelect.appendChild(option);
+
+        });
+
+        document.getElementById("studentMessage").textContent =
+            students.length
+            ? "Select a student to enter or view marks."
+            : "No students found. Add students first in Student Management.";
+
+    } catch (error) {
+
+        document.getElementById("studentMessage").textContent =
+            "Backend connection failed. Please start Flask server.";
+
+    }
+}
+
+
+// GRADE CALCULATION
+function getGrade(percentage) {
+
+    if (percentage >= 90) return "A+";
+    if (percentage >= 80) return "A";
+    if (percentage >= 70) return "B";
+    if (percentage >= 60) return "C";
+    if (percentage >= 50) return "D";
+    if (percentage >= 40) return "E";
+
+    return "F";
+}
+
+
+// SAVE MARKS TO DATABASE
+async function saveMarks() {
+
+    const rollNo = studentSelect.value;
+
+    if (!rollNo) {
+        alert("Please select a student first.");
+        return;
+    }
+
+    const marks = [];
+
+    for (let i = 0; i < subjects.length; i++) {
+
+        const value = document.getElementById("mark" + i).value;
+
+        if (
+            value === "" ||
+            !Number.isInteger(Number(value)) ||
+            Number(value) < 0 ||
+            Number(value) > 100
+        ) {
+            alert("Enter valid whole-number marks from 0 to 100 for every subject.");
+            return;
+        }
+
+        marks.push(Number(value));
+    }
+
+    const button = document.getElementById("saveMarksBtn");
+    const message = document.getElementById("message");
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+
+        const response = await fetch(`${API_URL}/performance`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                rollNo: rollNo,
+                marks: marks
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Could not save marks");
+        }
+
+        message.textContent = result.message;
+        message.style.color = "#16834b";
+
+        // Fetch saved marks again from backend
+        await loadStudentMarks();
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        message.style.color = "red";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Save Marks";
+
+    }
+}
+
+
+// FETCH SELECTED STUDENT MARKS
+async function loadStudentMarks() {
+
+    const rollNo = studentSelect.value;
+
+    document.getElementById("message").textContent = "";
+    document.getElementById("message").style.color = "#16834b";
+
+    if (!rollNo) {
+        clearPerformance();
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/performance?rollNo=${encodeURIComponent(rollNo)}`
+        );
+
+        const record = await response.json();
+
+        if (!response.ok) {
+            throw new Error(record.error || "Could not fetch marks");
+        }
+
+        if (!record.found) {
+
+            subjects.forEach((subject, index) => {
+                document.getElementById("mark" + index).value = "";
+            });
+
+            clearPerformanceSummary();
+
+            return;
+        }
+
+        subjects.forEach((subject, index) => {
+            document.getElementById("mark" + index).value =
+                record.marks[index];
+        });
+
+        displayPerformance(record.marks);
+
+    } catch (error) {
+
+        document.getElementById("message").textContent = error.message;
+        document.getElementById("message").style.color = "red";
+
+    }
+}
+
+
+// CLEAR SUMMARY
+function clearPerformanceSummary() {
+
+    document.getElementById("totalMarks").textContent = "0 / 600";
+    document.getElementById("percentage").textContent = "0%";
+    document.getElementById("grade").textContent = "-";
+    document.getElementById("highestSubject").textContent = "-";
+
+}
+
+
+// CLEAR ALL DATA
+function clearPerformance() {
+
+    subjects.forEach((subject, index) => {
+        document.getElementById("mark" + index).value = "";
+    });
+
+    clearPerformanceSummary();
+
+}
+
+
+// DISPLAY PERFORMANCE SUMMARY
+function displayPerformance(marks) {
+
+    const total = marks.reduce((sum, mark) => sum + mark, 0);
+
+    const percentage = (total / 600 * 100).toFixed(2);
+
+    const grade = getGrade(Number(percentage));
+
+    const highestIndex = marks.indexOf(Math.max(...marks));
+
+    document.getElementById("totalMarks").textContent =
+        total + " / 600";
+
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    document.getElementById("grade").textContent = grade;
+
+    document.getElementById("highestSubject").textContent =
+        subjects[highestIndex];
+
+}
+
+
+// EVENT LISTENER
+studentSelect.addEventListener("change", loadStudentMarks);
+
+
+// START PAGE
+loadStudents();
+clearPerformance();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduTrack | Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'DM Sans', sans-serif;
+        background: #f5f7fb;
+        color: #24334a;
+    }
+
+    .container {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+        width: 250px;
+        background: #192d49;
+        color: white;
+        padding: 28px 18px;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        flex-shrink: 0;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 10px;
+        margin-bottom: 55px;
+    }
+
+    .logo-icon {
+        width: 38px;
+        height: 38px;
+        background: #5bb69e;
+        color: #19334b;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .logo h2 {
+        font-size: 22px;
+    }
+
+    .menu-heading {
+        color: #8495ac;
+        font-size: 11px;
+        margin: 0 12px 15px;
+        letter-spacing: 1.5px;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 13px 14px;
+        color: #c0ccda;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 13px;
+        transition: 0.3s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        background: #31517a;
+        color: white;
+    }
+
+    .nav-link.active {
+        border-left: 3px solid #61c4a9;
+    }
+
+    .sidebar-bottom {
+        margin-top: auto;
+        border-top: 1px solid #344963;
+        padding: 20px 5px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .admin-avatar {
+        height: 36px;
+        width: 36px;
+        border-radius: 50%;
+        background: #d9e9e4;
+        color: #315e53;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+    }
+
+    .sidebar-bottom h4 {
+        font-size: 12px;
+    }
+
+    .sidebar-bottom p {
+        font-size: 10px;
+        color: #a5b4c8;
+        margin-top: 4px;
+    }
+
+    /* MAIN CONTENT */
+
+    .main-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .topbar {
+        height: 75px;
+        background: white;
+        border-bottom: 1px solid #e8edf3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 40px;
+        font-size: 13px;
+        color: #8491a2;
+    }
+
+    .top-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #24334a;
+    }
+
+    /* WELCOME SECTION */
+
+    .home-section {
+        padding: 45px;
+        max-width: 1450px;
+        margin: auto;
+    }
+
+    .small-title {
+        color: #429985;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-bottom: 12px;
+    }
+
+    .welcome-section h1 {
+        font-size: 32px;
+        color: #1d2d45;
+        margin-bottom: 12px;
+    }
+
+    .welcome-text {
+        font-size: 14px;
+        color: #8592a3;
+        line-height: 1.7;
+    }
+
+    .section-heading {
+        margin-top: 55px;
+        margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+        color: #25364c;
+        margin-bottom: 7px;
+    }
+
+    .section-heading p {
+        color: #8b97a7;
+        font-size: 12px;
+    }
+
+    /* CLICKABLE CARDS */
+
+    .cards-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .feature-card {
+        background: white;
+        border: 1px solid #e9edf2;
+        border-radius: 13px;
+        padding: 27px;
+        min-height: 225px;
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(31, 54, 83, 0.09);
+    }
+
+    .card-icon {
+        height: 48px;
+        width: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .students-icon {
+        background: #edf1fc;
+        color: #637bc0;
+    }
+
+    .attendance-icon {
+        background: #e8f5ef;
+        color: #399b7d;
+    }
+
+    .performance-icon {
+        background: #f2edfb;
+        color: #8c70c0;
+    }
+
+    .reports-icon {
+        background: #fbf2e6;
+        color: #c18d43;
+    }
+
+    .feature-card h3 {
+        font-size: 16px;
+        color: #27374d;
+        margin-bottom: 10px;
+    }
+
+    .feature-card p {
+        color: #8995a5;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .card-footer {
+        margin-top: auto;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #438f80;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .arrow {
+        font-size: 20px;
+        transition: 0.3s;
+    }
+
+    .feature-card:hover .arrow {
+        transform: translateX(5px);
+    }
+
+    /* FOOTER */
+
+    .footer {
+        margin-top: 65px;
+        padding-top: 20px;
+        border-top: 1px solid #e7ebf0;
+        color: #a0aab7;
+        font-size: 11px;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 900px) {
+
+        .sidebar {
+            width: 210px;
+        }
+
+        .home-section {
+            padding: 35px 25px;
+        }
+
+    }
+
+    @media (max-width: 650px) {
+
+        .container {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+            min-height: auto;
+            padding: 18px;
+        }
+
+        .logo {
+            margin-bottom: 20px;
+        }
+
+        .sidebar nav {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .sidebar-bottom {
+            display: none;
+        }
+
+        .topbar {
+            padding: 0 18px;
+            height: 60px;
+        }
+
+        .home-section {
+            padding: 30px 18px;
+        }
+
+        .welcome-section h1 {
+            font-size: 25px;
+        }
+
+        .section-heading {
+            margin-top: 35px;
+        }
+
+        .cards-container {
+            grid-template-columns: 1fr;
+        }
+
+        .feature-card {
+            min-height: 210px;
+        }
+
+    }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">E</div>
+            <h2>EduTrack</h2>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="index.html" class="nav-link active">⌂ Dashboard</a>
+
+            <a href="students.html" class="nav-link">♙ Students</a>
+
+            <a href="attendance.html" class="nav-link">▣ Attendance</a>
+
+            <a href="performance.html" class="nav-link">▤ Performance</a>
+
+            <a href="reports.html" class="nav-link">▥ Reports & Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-avatar">A</div>
+
+            <div>
+                <h4>Admin</h4>
+                <p>Administrator</p>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <p>Workspace / <strong>Dashboard</strong></p>
+
+            <div class="top-profile">
+                <div class="admin-avatar">A</div>
+                <span>Admin</span>
+            </div>
+
+        </header>
+
+
+        <section class="home-section">
+
+            <div class="welcome-section">
+
+                <p class="small-title">
+                    STUDENT MANAGEMENT SYSTEM
+                </p>
+
+                <h1>Welcome to EduTrack!</h1>
+
+                <p class="welcome-text">
+                    Manage student attendance and academic performance
+                    in one simple place.
+                </p>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <h2>Explore Your Workspace</h2>
+
+                <p>Select a section to get started.</p>
+
+            </div>
+
+
+            <div class="cards-container">
+
+                <!-- STUDENTS -->
+
+                <a href="students.html" class="feature-card">
+
+                    <div class="card-icon students-icon">♙</div>
+
+                    <h3>Student Management</h3>
+
+                    <p>
+                        Add, update, search and manage
+                        student information.
+                    </p>
+
+                    <div class="card-footer">
+                        <span>Explore Students</span>
+                        <span class="arrow">→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- ATTENDANCE -->
+
+                <a href="attendance.html" class="feature-card">
+
+                    <div class="card-icon attendance-icon">✓</div>
+
+                    <h3>Attendance Management</h3>
+
+                    <p>
+                        Record daily attendance and
+                        track student presence.
+                    </p>
+
+                    <div class="card-footer">
+                        <span>Manage Attendance</span>
+                        <span class="arrow">→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- PERFORMANCE -->
+
+                <a href="performance.html" class="feature-card">
+
+                    <div class="card-icon performance-icon">▥</div>
+
+                    <h3>Performance Analysis</h3>
+
+                    <p>
+                        Analyze student marks, grades
+                        and academic progress.
+                    </p>
+
+                    <div class="card-footer">
+                        <span>View Performance</span>
+                        <span class="arrow">→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- REPORTS -->
+
+                <a href="reports.html" class="feature-card">
+
+                    <div class="card-icon reports-icon">▤</div>
+
+                    <h3>Reports & Analytics</h3>
+
+                    <p>
+                        Explore visual reports and
+                        compare student performance.
+                    </p>
+
+                    <div class="card-footer">
+                        <span>Explore Reports</span>
+                        <span class="arrow">→</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <footer class="footer">
+                © 2026 EduTrack. Student Attendance & Performance Analysis.
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

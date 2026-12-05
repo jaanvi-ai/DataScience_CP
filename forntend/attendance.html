@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduTrack | Attendance Reports</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #1e293b;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h2 {
+    font-size: 23px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    background: #2563eb;
+    padding: 10px 16px;
+    border-radius: 7px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #64748b;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    margin-bottom: 22px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    border-left: 4px solid #2563eb;
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+}
+
+.stat-card.present {
+    border-color: #16a34a;
+}
+
+.stat-card.absent {
+    border-color: #dc2626;
+}
+
+.stat-card.percentage {
+    border-color: #9333ea;
+}
+
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.table-heading h2 {
+    font-size: 20px;
+}
+
+.refresh-btn {
+    background: #2563eb;
+    color: white;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+}
+
+td {
+    font-size: 14px;
+}
+
+.status-dropdown {
+    width: 150px;
+    padding: 9px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+}
+
+.message {
+    margin-top: 15px;
+    color: #dc2626;
+    font-weight: bold;
+}
+
+@media(max-width: 800px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>EduTrack</h2>
+    <a href="index.html">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Attendance Reports</h1>
+        <p>View all students and their monthly attendance records.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="card">
+        <div class="filters">
+
+            <div>
+                <label>Select Year</label>
+                <select id="year">
+                    <option value="All">All Years</option>
+                    <option value="Year 1">Year 1</option>
+                    <option value="Year 2">Year 2</option>
+                    <option value="Year 3">Year 3</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Select Month</label>
+                <select id="month">
+                    <option value="All">All Months</option>
+                    <option value="01">January</option>
+                    <option value="02">February</option>
+                    <option value="03">March</option>
+                    <option value="04">April</option>
+                    <option value="05">May</option>
+                    <option value="06">June</option>
+                    <option value="07">July</option>
+                    <option value="08">August</option>
+                    <option value="09">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Select Subject / Lab</label>
+                <select id="subject">
+                    <option value="All">All Subjects</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="CN">CN</option>
+                    <option value="OOPS">OOPS</option>
+                    <option value="DSA">DSA</option>
+                    <option value="OOPS Lab">OOPS Lab</option>
+                    <option value="CN Lab">CN Lab</option>
+                </select>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Students</h3>
+            <h2 id="totalRecords">0</h2>
+        </div>
+
+        <div class="stat-card present">
+            <h3>Present</h3>
+            <h2 id="totalPresent">0</h2>
+        </div>
+
+        <div class="stat-card absent">
+            <h3>Absent</h3>
+            <h2 id="totalAbsent">0</h2>
+        </div>
+
+        <div class="stat-card percentage">
+            <h3>Attendance Percentage</h3>
+            <h2 id="percentage">0%</h2>
+        </div>
+
+    </div>
+
+    <!-- Student Report -->
+    <div class="card" style="margin-top:22px;">
+
+        <div class="table-heading">
+            <h2>Student Attendance Details</h2>
+
+            <button class="refresh-btn" onclick="loadData()">
+                Refresh Data
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No.</th>
+                        <th>Student Name</th>
+                        <th>Year</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceTable">
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            Loading data...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="message" id="message"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+const API_URL = "http://127.0.0.1:5000/api";
+
+let allStudents = [];
+let allAttendance = [];
+
+
+// Load students and attendance from backend
+async function loadData() {
+
+    const table = document.getElementById("attendanceTable");
+    const message = document.getElementById("message");
+
+    table.innerHTML = `
+        <tr>
+            <td colspan="6" class="empty-message">
+                Loading data...
+            </td>
+        </tr>
+    `;
+
+    message.innerText = "";
+
+    try {
+
+        const [studentResponse, attendanceResponse] =
+            await Promise.all([
+                fetch(`${API_URL}/students`),
+                fetch(`${API_URL}/attendance`)
+            ]);
+
+        if (!studentResponse.ok) {
+            throw new Error("Unable to load students.");
+        }
+
+        if (!attendanceResponse.ok) {
+            throw new Error("Unable to load attendance.");
+        }
+
+        allStudents = await studentResponse.json();
+
+        const attendanceData = await attendanceResponse.json();
+
+        allAttendance = Array.isArray(attendanceData)
+            ? attendanceData
+            : (attendanceData.records || attendanceData.attendance || []);
+
+        displayAttendance();
+
+    } catch (error) {
+
+        console.error(error);
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    Unable to load data. Please check Flask server.
+                </td>
+            </tr>
+        `;
+
+        message.innerText = error.message;
+
+        resetSummary();
+    }
+}
+
+
+// Display students with their attendance
+function displayAttendance() {
+
+    const selectedYear = document.getElementById("year").value;
+    const selectedMonth = document.getElementById("month").value;
+    const selectedSubject = document.getElementById("subject").value;
+
+    const table = document.getElementById("attendanceTable");
+
+    table.innerHTML = "";
+
+    const filteredStudents = allStudents.filter(student => {
+
+        return selectedYear === "All" ||
+               student.year === selectedYear;
+
+    });
+
+    const rows = [];
+
+    // Generate report rows for every student
+    filteredStudents.forEach(student => {
+
+        let studentRecords = allAttendance.filter(record => {
+
+            return String(record.rollNo) === String(student.rollNo) &&
+                   record.year === student.year;
+
+        });
+
+        // Apply subject filter
+        if (selectedSubject !== "All") {
+            studentRecords = studentRecords.filter(record =>
+                record.subject === selectedSubject
+            );
+        }
+
+        // Apply month filter
+        if (selectedMonth !== "All") {
+            studentRecords = studentRecords.filter(record =>
+                String(record.date || "").substring(5, 7) === selectedMonth
+            );
+        }
+
+        // If attendance exists, show each saved record
+        if (studentRecords.length > 0) {
+
+            studentRecords.forEach(record => {
+
+                rows.push({
+                    rollNo: student.rollNo,
+                    name: student.name,
+                    year: student.year,
+                    subject: record.subject,
+                    date: record.date,
+                    status: record.status || ""
+                });
+
+            });
+
+        } else {
+
+            // No attendance found: show student with dropdown
+            rows.push({
+                rollNo: student.rollNo,
+                name: student.name,
+                year: student.year,
+                subject: selectedSubject === "All"
+                    ? "—"
+                    : selectedSubject,
+                date: "—",
+                status: ""
+            });
+
+        }
+
+    });
+
+    // Update total students
+    document.getElementById("totalRecords").innerText =
+        filteredStudents.length;
+
+    // Sort rows by date
+    rows.sort((a, b) =>
+        String(b.date).localeCompare(String(a.date))
+    );
+
+    // Show empty message
+    if (rows.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    No students found in this year.
+                </td>
+            </tr>
+        `;
+
+        updateSummary();
+        return;
+    }
+
+    // Add rows to table
+    rows.forEach(record => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            record.rollNo,
+            record.name,
+            record.year,
+            record.subject,
+            record.date
+        ];
+     
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "";
+            row.appendChild(cell);
+
+        });
+
+        // Status dropdown
+        
+// Status dropdown
+const statusCell = document.createElement("td");
+
+const statusSelect = document.createElement("select");
+statusSelect.className = "status-dropdown";
+
+const options = [
+    { value: "", text: "Select Status" },
+    { value: "Present", text: "Present" },
+    { value: "Absent", text: "Absent" }
+];
+
+options.forEach(item => {
+
+    const option = document.createElement("option");
+
+    option.value = item.value;
+    option.textContent = item.text;
+
+    statusSelect.appendChild(option);
+
+});
+
+// Show saved status from database
+statusSelect.value = record.status;
+
+// Save attendance permanently in SQLite
+statusSelect.addEventListener("change", async function () {
+
+    const selectedStatus = statusSelect.value;
+
+    if (!selectedStatus) {
+        updateSummary();
+        return;
+    }
+
+    // For new attendance, user must select a specific subject
+    if (record.date === "—" && selectedSubject === "All") {
+
+        document.getElementById("message").innerText =
+            "Please select a specific subject before marking attendance.";
+
+        statusSelect.value = "";
+        updateSummary();
+        return;
+    }
+
+    // Existing record: use its subject and date
+    // New record: use selected subject and today's date
+    const attendanceSubject = record.date === "—"
+        ? selectedSubject
+        : record.subject;
+
+    const today = new Date();
+    const attendanceDate = record.date === "—"
+        ? [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+          ].join("-")
+        : record.date;
+
+    statusSelect.disabled = true;
+
+    try {
+
+        const response = await fetch(`${API_URL}/attendance/update`, {
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                rollNo: record.rollNo,
+                subject: attendanceSubject,
+                date: attendanceDate,
+                status: selectedStatus
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Attendance could not be saved.");
+        }
+
+        // Reload saved data from database
+        await loadData();
+
+        document.getElementById("message").innerText =
+            "Attendance saved permanently in database!";
+
+        document.getElementById("message").style.color = "#16a34a";
+
+    } catch (error) {
+
+        console.error(error);
+
+        document.getElementById("message").innerText = error.message;
+
+        statusSelect.disabled = false;
+
+        // Restore previously saved status
+        statusSelect.value = record.status || "";
+
+        updateSummary();
+    }
+
+});
+
+statusCell.appendChild(statusSelect);
+row.appendChild(statusCell);
+
+table.appendChild(row);
+  }); 
+
+    // Calculate summary using fetched statuses
+    updateSummary();
+
+}
+
+
+
+// Update Present, Absent and Percentage cards
+function updateSummary() {
+
+    const dropdowns = document.querySelectorAll(".status-dropdown");
+
+    let presentCount = 0;
+    let absentCount = 0;
+    let markedCount = 0;
+
+    dropdowns.forEach(dropdown => {
+
+        if (dropdown.value === "Present") {
+            presentCount++;
+            markedCount++;
+        }
+
+        else if (dropdown.value === "Absent") {
+            absentCount++;
+            markedCount++;
+        }
+
+    });
+
+    document.getElementById("totalPresent").innerText =
+        presentCount;
+
+    document.getElementById("totalAbsent").innerText =
+        absentCount;
+
+    const percentage = markedCount > 0
+        ? ((presentCount / markedCount) * 100).toFixed(1)
+        : 0;
+
+    document.getElementById("percentage").innerText =
+        percentage + "%";
+
+}
+
+
+// Reset summary
+function resetSummary() {
+
+    document.getElementById("totalRecords").innerText = 0;
+    document.getElementById("totalPresent").innerText = 0;
+    document.getElementById("totalAbsent").innerText = 0;
+    document.getElementById("percentage").innerText = "0%";
+
+}
+
+
+// Filter events
+document.getElementById("year").addEventListener(
+    "change", displayAttendance
+);
+
+document.getElementById("month").addEventListener(
+    "change", displayAttendance
+);
+
+document.getElementById("subject").addEventListener(
+    "change", displayAttendance
+);
+
+
+// Initial load
+loadData();
+
+</script>
+
+</body>
+</html>
